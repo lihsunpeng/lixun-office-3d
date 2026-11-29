@@ -119,7 +119,7 @@ if(INTERNAL)B('b-done','🎉 標記交付完成',()=>{const t=prompt('交付的�
 B('b-mode',INTERNAL?'👁 切到公開':'🔒 內部檢視',()=>{const u=new URL(location);INTERNAL?u.searchParams.delete('mode'):u.searchParams.set('mode','internal');location=u});
 // ---------- per-frame ----------
 const clk=new THREE.Clock();let acc=0;
-(function loop(){requestAnimationFrame(loop);const dt=Math.min(clk.getDelta(),.1);acc+=dt;
+(function loop(){requestAnimationFrame(loop);if(document.body.classList.contains('xov-open'))return;const dt=Math.min(clk.getDelta(),.1);acc+=dt;
  let vx=jv[0]+(key.d||key.arrowright?1:0)-(key.a||key.arrowleft?1:0),vz=jv[1]+(key.s||key.arrowdown?1:0)-(key.w||key.arrowup?1:0);
  if(Math.abs(vx)+Math.abs(vz)>.05){tgt=null;const f=new THREE.Vector3();C.getWorldDirection(f);f.y=0;f.normalize();const r=new THREE.Vector3(-f.z,0,f.x);const mv=r.multiplyScalar(vx).add(f.multiplyScalar(-vz)).multiplyScalar(dt*3);me.position.add(mv)}
  else if(tgt){const dx=tgt[0]-me.position.x,dz=tgt[1]-me.position.z,d=Math.hypot(dx,dz);if(d<.1)tgt=null;else{const s=Math.min(d,dt*3);me.position.x+=dx/d*s;me.position.z+=dz/d*s;me.rotation.y=Math.atan2(dx,dz)}}

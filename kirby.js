@@ -111,7 +111,7 @@ const MARK={x:11.6,z:3.2};
 
 /* ---------- 人物更自然生動：走路輕彈、待機呼吸、卡比眨眼 ---------- */
 const base=new Map();let t0=performance.now();
-(function anim(){requestAnimationFrame(anim);const t=(performance.now()-t0)/1000;
+(function anim(){requestAnimationFrame(anim);if(document.body.classList.contains('xov-open'))return;const t=(performance.now()-t0)/1000;
  for(const p of people){if(!p.m)continue;if(!base.has(p))base.set(p,p.m.position.y);const b=base.get(p);
   if(p.state==='walk'){p.m.position.y=b+Math.abs(Math.sin(p.t*7))*.035;p.m.rotation.z=Math.sin(p.t*7)*.035}
   else{p.m.position.y=b;p.m.rotation.z=Math.sin(t*1.6+p.t*0)*.012;if(p.state==='sit'&&p.head)p.head.rotation.y=Math.sin(t*.6+(p.seg||0))*.08}}

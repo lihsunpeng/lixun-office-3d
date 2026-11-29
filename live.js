@@ -92,7 +92,7 @@ const bubs=[];for(let i=0;i<14;i++){const b=new THREE.Mesh(new THREE.SphereGeome
 for(const z of[.75,-.55]){const stone=new THREE.Mesh(new THREE.SphereGeometry(.035,10,8),new THREE.MeshStandardMaterial({color:0xF894BB}));stone.position.set(z>0?-.12:.1,base+.11,z);aq.add(stone)}
 const plantBase=new Map();
 let t=0,last=performance.now();
-(function loop(){requestAnimationFrame(loop);const now=performance.now();const dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;
+(function loop(){requestAnimationFrame(loop);if(document.body.classList.contains('xov-open'))return;const now=performance.now();const dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;
  for(const w of weeds)w.chain.forEach((s,k)=>{s.rotation.z=Math.sin(t*1.6+w.ph+k*.6)*.16;s.rotation.x=Math.cos(t*1.1+w.ph+k*.5)*.08});
  for(const b of bubs){const u=b.userData;b.position.y+=u.sp*dt;if(b.position.y>base+.86)b.position.y=base+.12;b.position.x=u.x+Math.sin(t*3+u.ph)*.015;const s=1+(b.position.y-base)*.6;b.scale.setScalar(s)}
  for(const f of G.fishes){f.rotation.z=Math.sin(t*9+(f.userData.phase||0))*.12}

@@ -294,7 +294,7 @@ function tickGarden(dt){
     b.position.x=b.userData.x+Math.sin(ft*2+b.position.y)*0.02;
   }
 }
-(function loop(){requestAnimationFrame(loop);tickGarden(.016)})();
+(function loop(){requestAnimationFrame(loop);if(document.body.classList.contains('xov-open'))return;tickGarden(.016)})();
 
 // ----- 介紹卡 -----
 const css=document.createElement('style');css.textContent=`
