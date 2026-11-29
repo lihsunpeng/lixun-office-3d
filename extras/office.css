@@ -1,9 +1,9 @@
 /* 3D 辦公室：設計按鈕位置
-   桌機：右上「公開參觀模式」標籤下方（左下會被自動跳出的「我能幫你做什麼」小卡蓋住，所以不放左下）
+   桌機：右下功能列上方（左下會被自動跳出的「我能幫你做什麼」小卡蓋住；右上會壓到人物面板的 ✕，所以都不放）
    手機：左上「選單」下方，避開右上兩排功能鈕、搖桿與本週 */
-#xdock{z-index:16;left:auto;right:calc(12px + var(--xsar));bottom:auto;top:calc(48px + var(--xsat))}
+#xdock{z-index:16;left:auto;right:calc(12px + var(--xsar));top:auto;bottom:calc(58px + var(--xsab))}
 @media (max-width:760px){
-  #xdock{left:calc(8px + var(--xsal));right:auto;top:calc(58px + var(--xsat));flex-direction:column;align-items:flex-start}
+  #xdock{left:calc(8px + var(--xsal));right:auto;bottom:auto;top:calc(58px + var(--xsat));flex-direction:column;align-items:flex-start}
   #xdock .xtoggle{min-height:44px}
   #xdock .xitems{flex-direction:column;align-items:flex-start}
 }
