@@ -1,0 +1,7 @@
+/* 3D 辦公室：設計按鈕位置（避開左上 #ui 面板、右下功能列、左下選單/總覽；手機避開右上兩排按鈕與搖桿） */
+#xdock{z-index:16}
+@media (max-width:760px){
+  #xdock{left:calc(8px + var(--xsal));right:auto;bottom:auto;top:calc(58px + var(--xsat));flex-direction:column;align-items:flex-start}
+  #xdock .xtoggle{min-height:44px}
+  #xdock .xitems{flex-direction:column;align-items:flex-start}
+}
