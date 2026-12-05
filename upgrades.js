@@ -7,7 +7,7 @@ const {THREE,S,C,R,O,DESKS,box,label}=window.__T;
 const nc=u=>u+(u.includes('?')?'&':'?')+'t='+Date.now();
 const ST=await fetch(nc('status.json')).then(r=>r.json()).catch(()=>({agents:{},achievements:[],meeting:[]}));
 const LOG=await fetch(nc('log.json')).then(r=>r.json()).catch(()=>({sessions:[]}));
-const SCOL={'待命':'#9ca3af','研究':'#3b82f6','執行':'#16a34a','異常':'#dc2626','工作中':'#3DA764','停工':'#EA3C3C'};
+const SCOL={'待命':'#9ca3af','研究':'#3b82f6','執行':'#16a34a','異常':'#dc2626','工作中':'#3DA764','停工':'#C8553D'};
 const stOf=n=>(ST.agents[n]||{status:'待命'}).status;
 window.__typing=n=>(stOf(n)==='執行'||stOf(n)==='工作中')?1:0; // 只有「執行」才打字
 const css=document.createElement('style');css.textContent=`
@@ -71,7 +71,7 @@ function openLog(){pan('🗂️ 專員討論紀錄',LOG.sessions.map(s=>`<div><b
 // ---------- 10 慶祝 ----------
 function confetti(msg){const cv=document.createElement('canvas');cv.width=innerWidth;cv.height=innerHeight;cv.style.cssText='position:fixed;inset:0;z-index:30;pointer-events:none';document.body.appendChild(cv);const g=cv.getContext('2d');
  const P=Array.from({length:160},()=>({x:Math.random()*innerWidth,y:-20-Math.random()*innerHeight*.5,vx:(Math.random()-.5)*3,vy:2+Math.random()*3,c:`hsl(${Math.random()*360},90%,55%)`,r:Math.random()*6}));
- const m=document.createElement('div');m.textContent='🎉 '+msg;m.style.cssText='position:fixed;top:40%;left:50%;transform:translate(-50%,-50%);z-index:31;pointer-events:none;max-width:84vw;text-align:center;background:#FFF8FB;border:3px solid #F894BB;border-radius:22px;padding:12px 20px;color:#8a2f48;font:bold 20px sans-serif';document.body.appendChild(m);
+ const m=document.createElement('div');m.textContent='🎉 '+msg;m.style.cssText='position:fixed;top:40%;left:50%;transform:translate(-50%,-50%);z-index:31;pointer-events:none;max-width:84vw;text-align:center;background:#EEF7E3;border:3px solid #7DB8E8;border-radius:22px;padding:12px 20px;color:#1F3A1B;font:bold 20px sans-serif';document.body.appendChild(m);
  let t=0;(function f(){g.clearRect(0,0,cv.width,cv.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.r+=.1;g.fillStyle=p.c;g.save();g.translate(p.x,p.y);g.rotate(p.r);g.fillRect(-4,-2,8,5);g.restore()});if(++t<200)requestAnimationFrame(f);else{cv.remove();m.remove()}})()}
 window.__confetti=confetti;
 {const seen=JSON.parse(localStorage.getItem('lx_seen_done')||'[]');const nw=ach.filter(a=>a.done&&!seen.includes(a.id));

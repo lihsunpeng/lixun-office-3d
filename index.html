@@ -4,8 +4,8 @@
 #ui{position:fixed;top:10px;left:10px;background:#fffd;padding:10px 14px;border-radius:10px;font-size:14px;max-width:320px}
 #ui button{margin:2px;padding:4px 8px;border:1px solid #889;border-radius:6px;background:#fff;cursor:pointer}
 h1{font-size:16px;margin:0 0 6px}</style>
-<link rel="stylesheet" href="extras/extras.css?v=1w1">
-<link rel="stylesheet" href="extras/office.css?v=3w1">
+<link rel="stylesheet" href="extras/extras.css?v=2s">
+<link rel="stylesheet" href="extras/office.css?v=4s">
 <script type="importmap">{"imports":{"three":"./assets/three/build/three.module.js","three/addons/":"./assets/three/examples/jsm/"}}</script>
 </head><body><div id="ui"><h1>立勛整合設計公司・虛擬辦公室</h1>
 <div>拖曳旋轉、滾輪縮放。視角：</div><div id="views"></div>
@@ -264,4 +264,4 @@ R.domElement.addEventListener('click',e=>{mp.set(e.clientX/innerWidth*2-1,-(e.cl
 const qs=new URLSearchParams(location.search).get('who');if(qs)setTimeout(()=>showTasks(qs),50);
 window.__ready=true;window.__early=false;{const m=document.getElementById('loadmsg');m&&m.remove()}(function loop(){requestAnimationFrame(loop);if(document.body.classList.contains('xov-open'))return;step(Math.min(clock.getDelta(),.25));if(window.__eowSpin)window.__eowSpin.rotation.z+=.02;O.update();R.render(S,C)})();
 });
-</script><script type="module" src="upgrades.js?v=20261129"></script><script type="module" src="garden.js?v=20261129"></script><script type="module" src="kirby.js?v=20261206w1"></script><script type="module" src="live.js?v=20261206w1"></script><script src="extras/refs.js?v=1w1" defer></script><script src="extras/project.js?v=2w1" defer></script><script src="extras/extras.js?v=1w1" defer></script></body></html>
+</script><script type="module" src="upgrades.js?v=20261206s"></script><script type="module" src="garden.js?v=20261206s"></script><script type="module" src="kirby.js?v=20261206s"></script><script type="module" src="live.js?v=20261206s"></script><script src="extras/refs.js?v=2s" defer></script><script src="extras/project.js?v=3s" defer></script><script src="extras/extras.js?v=2s" defer></script></body></html>

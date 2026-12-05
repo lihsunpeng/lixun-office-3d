@@ -1,15 +1,15 @@
-// 2026-11-20 v44 風格：日系可愛 Q 版・星之卡比色票・圓角建築家具・Mark 座位・手機版面
+// 2026-11-20 v44 風格：日系可愛 Q 版・淺綠自然色票・圓角建築家具・Mark 座位・手機版面
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 const wait=f=>new Promise(r=>{const t=setInterval(()=>{if(f()){clearInterval(t);r()}},60)});
 await wait(()=>window.__T&&window.__ready===true);
 const {THREE,S,C,R,O,box,label,sun}=window.__T;
-const PAL={pink:'#8FC878',rose:'#8FC878',red:'#2F7D3A',orange:'#F6925A',cream:'#FDFBF4',blush:'#DDEFCB',gold:'#F6C46E',sky:'#61CEE1',mint:'#73CF58'};
+const PAL={pink:'#8FC878',rose:'#8FC878',red:'#2F7D3A',orange:'#E0A85C',cream:'#FDFBF4',blush:'#DDEFCB',gold:'#F6C46E',sky:'#61CEE1',mint:'#73CF58'};
 
 /* ---------- 樣式 ---------- */
 const st=document.createElement('style');st.textContent=`
 :root{--kp:#8FC878;--kr:#8FC878;--kd:#2B4A2E;--kc:#FDFBF4;--kb:#DDEFCB;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
 body{font-family:"Hiragino Maru Gothic ProN","Zen Maru Gothic","Noto Sans CJK TC","PingFang TC",sans-serif;background:#DDEFCB}
-#ui,#panel,.up-pan,#gardenPan,#helpPan{background:rgba(255,248,251,.96)!important;border:3px solid var(--kp);border-radius:22px!important;box-shadow:0 6px 0 #8FC87833,0 10px 28px #8FC87855!important;color:#2B4A2E}
+#ui,#panel,.up-pan,#gardenPan,#helpPan{background:rgba(238, 247, 227,.96)!important;border:3px solid var(--kp);border-radius:22px!important;box-shadow:0 6px 0 #8FC87833,0 10px 28px #8FC87855!important;color:#2B4A2E}
 #ui{top:calc(10px + var(--sat))!important;left:calc(10px + var(--sal))!important;max-height:calc(100dvh - 84px - var(--sat) - var(--sab));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 #ui h1{color:var(--kr);font-size:17px}
 #ui button,#bar2 button,.up-btn,#panel button,#gardenPan button,.up-pan button,#eowbar select,#kHome,#kEow,#kbtn{font-family:inherit;border:2px solid var(--kp)!important;border-radius:999px!important;background:var(--kc)!important;color:var(--kd);font-weight:700;box-shadow:0 2px 0 #8FC87855;cursor:pointer;touch-action:manipulation}
@@ -64,10 +64,10 @@ S.traverse(o=>{if(o.isHemisphereLight){o.color.set('#FFF4F8');o.groundColor.set(
 if(sun){sun.color.set('#FFF0DC');sun.intensity=1.7}
 const people=window.__people||[];const pg=new Set();people.forEach(p=>{p.g&&pg.add(p.g)});
 const inPeople=o=>{for(let q=o;q;q=q.parent)if(pg.has(q))return true;return false};
-const EXACT={0xf3f1ec:'#FFF3F7',0xd8cbb5:'#FBE6D4',0xc9d4e3:'#DDF0F8',0xcfe5c8:'#DFF4D2',0xeadfca:'#FDF1CF',0xf1dcc8:'#DDEFCB',0x5a3a22:'#8FC878',0xd4b07a:'#F6C46E',0x9fd3ff:'#CDEFF8',0xbfe3ff:'#CDEFF8',0xe8e4f5:'#E7DDF7',0xf3e6cc:'#FDE9C2',0xdde3ea:'#E3EEF7',0xb7c4d6:'#C6D8F0',0x6b4f3a:'#F6925A'};
+const EXACT={0xf3f1ec:'#FFF9EE',0xd8cbb5:'#FBE6D4',0xc9d4e3:'#DDF0F8',0xcfe5c8:'#DFF4D2',0xeadfca:'#FDF1CF',0xf1dcc8:'#DDEFCB',0x5a3a22:'#8FC878',0xd4b07a:'#F6C46E',0x9fd3ff:'#CDEFF8',0xbfe3ff:'#CDEFF8',0xe8e4f5:'#E7DDF7',0xf3e6cc:'#FDE9C2',0xdde3ea:'#E3EEF7',0xb7c4d6:'#C6D8F0',0x6b4f3a:'#E0A85C'};
 const seen=new Set();const hsl={};
 function soften(mat){if(seen.has(mat))return;seen.add(mat);if(!mat.color||mat.isMeshBasicMaterial||mat.emissiveIntensity>0&&mat.emissive&&mat.emissive.getHex()!==0)return;
- const hex=mat.color.getHex();if(EXACT[hex]){mat.color.set(EXACT[hex])}else{mat.color.getHSL(hsl);let{h,s,l}=hsl;if(s<.12){h=.94;s=.28}s=Math.min(.7,s*.85);l=Math.min(.9,l*.62+.3);mat.color.setHSL(h,s,l)}
+ const hex=mat.color.getHex();if(EXACT[hex]){mat.color.set(EXACT[hex])}else{mat.color.getHSL(hsl);let{h,s,l}=hsl;if(s<.12){h=.12;s=.16}s=Math.min(.7,s*.85);l=Math.min(.9,l*.62+.3);mat.color.setHSL(h,s,l)}
  mat.roughness=.55;mat.metalness=Math.min(mat.metalness||0,.1);mat.needsUpdate=true}
 const jobs=[];S.traverse(o=>{if(o.isMesh&&!inPeople(o))jobs.push(o)});
 for(const o of jobs){soften(o.material);const g=o.geometry;
@@ -79,7 +79,7 @@ const cloudM=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacit
 const clouds=[];for(let i=0;i<9;i++){const g=new THREE.Group();const n=3+(i%3);for(let k=0;k<n;k++){const s=new THREE.Mesh(new THREE.SphereGeometry(1.1+Math.random()*.9,14,10),cloudM);s.position.set(k*1.5-n*.7,Math.random()*.5,Math.random()*.6);s.scale.y=.7;g.add(s)}
  const a=i/9*Math.PI*2;g.position.set(Math.cos(a)*34,7+Math.random()*4,Math.sin(a)*26);g.userData.sp=.25+Math.random()*.35;S.add(g);clouds.push(g)}
 
-/* ---------- 卡比吉祥物（門口迎賓、會跳） ---------- */
+/* ---------- 迎賓吉祥物（門口迎賓、會跳） ---------- */
 const kirby=new THREE.Group();{const mk=c=>new THREE.MeshStandardMaterial({color:c,roughness:.5});
  const body=new THREE.Mesh(new THREE.SphereGeometry(.42,24,18),mk(PAL.pink));body.position.y=.5;body.castShadow=true;kirby.add(body);
  for(const x of[-1,1]){const foot=new THREE.Mesh(new THREE.SphereGeometry(.17,14,10),mk(PAL.rose));foot.scale.set(1.3,.7,1.2);foot.position.set(x*.25,.1,.12);foot.castShadow=true;kirby.add(foot);
@@ -104,12 +104,12 @@ const MARK={x:11.6,z:3.2};
  const lb=label('Mark｜新座位',0,1.75,0.4,'#DDEFCBf2',28);lb.scale.multiplyScalar(.6);g.add(lb);lb.position.set(0,1.7,.3);
  const lb2=label('職務待立勛指定',0,1.4,0,'#FDFBF4ee',22);lb2.scale.multiplyScalar(.6);g.add(lb2);lb2.position.set(0,1.42,.3);
  // 小盆栽（A 款：圓葉）
- const pot=new THREE.Mesh(new THREE.CylinderGeometry(.09,.07,.12,14),m('#F6925A'));pot.position.set(.65,.85,.15);g.add(pot);
+ const pot=new THREE.Mesh(new THREE.CylinderGeometry(.09,.07,.12,14),m('#E0A85C'));pot.position.set(.65,.85,.15);g.add(pot);
  const leaf=new THREE.Mesh(new THREE.SphereGeometry(.12,14,10),m('#73CF58'));leaf.position.set(.65,1,.15);leaf.scale.y=.8;g.add(leaf);
  window.__markSeat=g}
 {const vd=document.getElementById('views');if(vd){const b=document.createElement('button');b.textContent='Mark 座位';b.onclick=()=>{if(innerWidth<900){const u=document.getElementById('ui');if(u&&u.style.display!=='none')document.getElementById('kbtn')?.click()}if(window.stopWalk)window.stopWalk();C.fov=45;C.updateProjectionMatrix();C.position.set(MARK.x-1.2,3,MARK.z+5.4);O.target.set(MARK.x,.9,MARK.z);O.update()};vd.appendChild(b)}}
 
-/* ---------- 人物更自然生動：走路輕彈、待機呼吸、卡比眨眼 ---------- */
+/* ---------- 人物更自然生動：走路輕彈、待機呼吸、吉祥物眨眼 ---------- */
 const base=new Map();let t0=performance.now();
 (function anim(){requestAnimationFrame(anim);if(document.body.classList.contains('xov-open'))return;const t=(performance.now()-t0)/1000;
  for(const p of people){if(!p.m)continue;if(!base.has(p))base.set(p,p.m.position.y);const b=base.get(p);

@@ -1,4 +1,4 @@
-// 2026-11-22 專員狀態牌、水族箱與植栽動畫、植栽成長競賽排行（v44 卡比風格）
+// 2026-11-22 專員狀態牌、水族箱與植栽動畫、植栽成長競賽排行（v44 日系 Q 版風格）
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 const wait=f=>new Promise(r=>{const t=setInterval(()=>{if(f()){clearInterval(t);r()}},60)});
 await wait(()=>window.__T&&window.__ready===true&&window.__garden&&window.__markSeat);
@@ -6,7 +6,7 @@ const {THREE,S,C,R,O,DESKS}=window.__T;const G=window.__garden;
 const nc=u=>u+(u.includes('?')?'&':'?')+'t='+Date.now();
 const ST=await fetch(nc('status.json')).then(r=>r.json()).catch(()=>({agents:{},plants:{}}));
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const COL={'工作中':'#3DA764','待命':'#F6925A','停工':'#2F7D3A'};
+const COL={'工作中':'#3DA764','待命':'#E0A85C','停工':'#2F7D3A'};
 const ICON={'工作中':'💻','待命':'☕','停工':'⛔'};
 const short=n=>String(n).replace(/（.*$/,'').replace(/(股票投資顧問|科技創新|台歐訊息|醫學院教授|\(Diana\)狩獵與自然女神|導遊|智慧工藝女神|外語老師)$/,'');
 const info=n=>{const a=ST.agents?.[n]||{};let s=a.status||'待命';if(!COL[s])s=(s==='執行'||s==='研究')?'工作中':'待命';return{s,task:a.task||'',recent:a.recent||(a.task?[a.task]:[])}};
@@ -20,21 +20,21 @@ const st=document.createElement('style');st.textContent=`
 .lv-chip{display:inline-block;color:#fff;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:700}
 .lv-sm{font-size:12px;color:#2F7D3A;margin-top:6px}
 #rankPan{z-index:23!important}#rankPan ol,#rankPan ul{margin:6px 0 0;padding-left:22px}#rankPan li{margin:4px 0}
-#rankPan .demo{display:inline-block;background:#F6925A;color:#fff;border-radius:999px;padding:0 8px;font-size:12px;margin-left:6px}
+#rankPan .demo{display:inline-block;background:#E0A85C;color:#fff;border-radius:999px;padding:0 8px;font-size:12px;margin-left:6px}
 `;document.head.appendChild(st);
 
 /* ---------- 1. 桌上狀態牌 ---------- */
 function chipTex(name,s){const cv=document.createElement('canvas');cv.width=320;cv.height=120;const g=cv.getContext('2d');
- g.fillStyle='#FFF8FB';g.strokeStyle=COL[s]||'#8FC878';g.lineWidth=10;g.beginPath();g.roundRect(6,6,308,108,44);g.fill();g.stroke();
+ g.fillStyle='#EEF7E3';g.strokeStyle=COL[s]||'#8FC878';g.lineWidth=10;g.beginPath();g.roundRect(6,6,308,108,44);g.fill();g.stroke();
  g.fillStyle=COL[s]||'#8FC878';g.beginPath();g.arc(52,60,20,0,7);g.fill();
  g.fillStyle='#2B4A2E';g.font='bold 40px "Noto Sans CJK TC",sans-serif';g.textBaseline='middle';g.fillText(s,84,44);
  g.font='bold 26px "Noto Sans CJK TC",sans-serif';g.fillStyle='#2B4A2E';g.fillText(name.slice(0,9),86,88);
  const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;return t}
 const boards=[];
-function addBoard(name,parent,x,z,s,label){const post=new THREE.Mesh(new RoundedBoxGeometry(.05,.26,.05,2,.02),new THREE.MeshStandardMaterial({color:0xED6578,roughness:.5}));post.position.set(x,.9,z);parent.add(post);
+function addBoard(name,parent,x,z,s,label){const post=new THREE.Mesh(new RoundedBoxGeometry(.05,.26,.05,2,.02),new THREE.MeshStandardMaterial({color:0xE8A04A,roughness:.5}));post.position.set(x,.9,z);parent.add(post);
  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:chipTex(label,s),depthTest:false,transparent:true}));sp.scale.set(.62,.23,1);sp.position.set(x,1.14,z);sp.renderOrder=11;parent.add(sp);sp.userData.lv=name;boards.push(sp);return sp}
 for(const d of DESKS){const i=info(d.name);addBoard(d.name,S,d.pos[0]-.66,d.pos[1]+.12,i.s,short(d.name)==='彭立勛'?'老闆':short(d.name))}
-{const m=window.__markSeat;const sp=addBoard('Mark',m,-.66,.12,'待命','Mark');sp.material.map=(()=>{const cv=document.createElement('canvas');cv.width=320;cv.height=120;const g=cv.getContext('2d');g.fillStyle='#FFF8FB';g.strokeStyle='#bbb';g.lineWidth=10;g.beginPath();g.roundRect(6,6,308,108,44);g.fill();g.stroke();g.fillStyle='#2B4A2E';g.font='bold 34px "Noto Sans CJK TC",sans-serif';g.textBaseline='middle';g.fillText('Mark',30,42);g.font='bold 26px "Noto Sans CJK TC",sans-serif';g.fillStyle='#2B4A2E';g.fillText('職務待立勛指定',30,88);const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;return t})()}
+{const m=window.__markSeat;const sp=addBoard('Mark',m,-.66,.12,'待命','Mark');sp.material.map=(()=>{const cv=document.createElement('canvas');cv.width=320;cv.height=120;const g=cv.getContext('2d');g.fillStyle='#EEF7E3';g.strokeStyle='#bbb';g.lineWidth=10;g.beginPath();g.roundRect(6,6,308,108,44);g.fill();g.stroke();g.fillStyle='#2B4A2E';g.font='bold 34px "Noto Sans CJK TC",sans-serif';g.textBaseline='middle';g.fillText('Mark',30,42);g.font='bold 26px "Noto Sans CJK TC",sans-serif';g.fillStyle='#2B4A2E';g.fillText('職務待立勛指定',30,88);const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;return t})()}
 
 /* ---------- 面板：最近在做什麼 ---------- */
 const panel=document.getElementById('panel');
@@ -57,10 +57,10 @@ const bopKey=Object.keys(localStorage).find(k=>/^bop_/.test(k));const BOP=bopKey
 const rank=owners.map((o,i)=>({o,i,st:G.stageOf?G.stageOf(o):(stagesData[o]||'發芽')})).map(r=>({...r,k:Math.max(0,STAGES.indexOf(r.st))})).sort((a,b)=>b.k-a.k||a.i-b.i);
 const nm=o=>short(o)==='彭立勛'?'老闆':short(o);
 {const cv=document.createElement('canvas');cv.width=1024;cv.height=760;const g=cv.getContext('2d');
- g.fillStyle='#FFF8FB';g.beginPath();g.roundRect(0,0,1024,760,60);g.fill();g.lineWidth=16;g.strokeStyle='#8FC878';g.stroke();
+ g.fillStyle='#EEF7E3';g.beginPath();g.roundRect(0,0,1024,760,60);g.fill();g.lineWidth=16;g.strokeStyle='#8FC878';g.stroke();
  g.fillStyle='#8FC878';g.font='bold 58px "Noto Sans CJK TC",sans-serif';g.textAlign='center';g.fillText('🌱 植栽成長競賽排行',512,86);
- g.font='bold 32px "Noto Sans CJK TC",sans-serif';g.fillStyle=hasReal?'#3DA764':'#F6925A';g.fillText(hasReal?'依 status.json 成長階段':'示意（目前全員發芽、同分，尚無評分資料）',512,138);
- g.textAlign='left';rank.forEach((r,i)=>{const y=200+i*54;const col=i%2?'#EEF7E3':'#FFF8FB';g.fillStyle=col;g.fillRect(60,y-38,904,50);
+ g.font='bold 32px "Noto Sans CJK TC",sans-serif';g.fillStyle=hasReal?'#3DA764':'#E0A85C';g.fillText(hasReal?'依 status.json 成長階段':'示意（目前全員發芽、同分，尚無評分資料）',512,138);
+ g.textAlign='left';rank.forEach((r,i)=>{const y=200+i*54;const col=i%2?'#EEF7E3':'#EEF7E3';g.fillStyle=col;g.fillRect(60,y-38,904,50);
   g.fillStyle='#2B4A2E';g.font='bold 34px "Noto Sans CJK TC",sans-serif';g.fillText((hasReal?(i+1)+'.':'・')+' '+nm(r.o)+(BOP===r.o?'  🏆':''),80,y);
   g.textAlign='right';g.fillStyle='#3DA764';g.fillText(r.st+' '+['🌱','🌿','🌸','🌳'][r.k],940,y);g.textAlign='left'});
  const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;
@@ -89,7 +89,7 @@ for(let i=0;i<7;i++){let parent=new THREE.Group();parent.position.set(.18-(i%2)*
  weeds.push({chain,ph:i*.9})}
 const bubM=new THREE.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:.6,roughness:.1});
 const bubs=[];for(let i=0;i<14;i++){const b=new THREE.Mesh(new THREE.SphereGeometry(.014+Math.random()*.012,8,6),bubM);const col=i%2;b.userData={x:col?-.12:.1,z:col?.75:-.55,sp:.18+Math.random()*.18,ph:Math.random()*6};b.position.set(b.userData.x,base+.12+Math.random()*.7,b.userData.z);aq.add(b);bubs.push(b)}
-for(const z of[.75,-.55]){const stone=new THREE.Mesh(new THREE.SphereGeometry(.035,10,8),new THREE.MeshStandardMaterial({color:0xF894BB}));stone.position.set(z>0?-.12:.1,base+.11,z);aq.add(stone)}
+for(const z of[.75,-.55]){const stone=new THREE.Mesh(new THREE.SphereGeometry(.035,10,8),new THREE.MeshStandardMaterial({color:0x7DB8E8}));stone.position.set(z>0?-.12:.1,base+.11,z);aq.add(stone)}
 const plantBase=new Map();
 let t=0,last=performance.now();
 (function loop(){requestAnimationFrame(loop);if(document.body.classList.contains('xov-open'))return;const now=performance.now();const dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;

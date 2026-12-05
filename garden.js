@@ -91,7 +91,7 @@ function barrel(p,stage){
     const a=i*(Math.PI*2/spk),y=.07+r;
     boxp(.006,.006,.05,0xf5e6a8,Math.cos(a)*r*.85,y,Math.sin(a)*r*.85,p).lookAt(new THREE.Vector3(Math.cos(a),y,Math.sin(a)));
   }
-  if(stage>=2)cyl(.02,.02,.04,0xff6b81,0,.07+r*2+.02,0,p,8);
+  if(stage>=2)cyl(.02,.02,.04,0xf6c46e,0,.07+r*2+.02,0,p,8);
 }
 function airplant(p,stage){
   boxp(.14,.05,.14,0x9aa0a6,0,.025,0,p);
