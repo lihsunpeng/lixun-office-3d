@@ -1,11 +1,11 @@
 <!doctype html><html lang="zh-Hant"><head><link rel="icon" href="data:,"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta charset="utf-8"><title>立勛整合設計公司 3D 虛擬辦公室</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<style>body{margin:0;overflow:hidden;font-family:"Noto Sans CJK TC",sans-serif;background:#dfe6ea}
+<style>body{margin:0;overflow:hidden;font-family:"Noto Sans CJK TC",sans-serif;background:#B5D99C}
 #ui{position:fixed;top:10px;left:10px;background:#fffd;padding:10px 14px;border-radius:10px;font-size:14px;max-width:320px}
 #ui button{margin:2px;padding:4px 8px;border:1px solid #889;border-radius:6px;background:#fff;cursor:pointer}
 h1{font-size:16px;margin:0 0 6px}</style>
-<link rel="stylesheet" href="extras/extras.css?v=1">
-<link rel="stylesheet" href="extras/office.css?v=3">
+<link rel="stylesheet" href="extras/extras.css?v=1w1">
+<link rel="stylesheet" href="extras/office.css?v=3w1">
 <script type="importmap">{"imports":{"three":"./assets/three/build/three.module.js","three/addons/":"./assets/three/examples/jsm/"}}</script>
 </head><body><div id="ui"><h1>立勛整合設計公司・虛擬辦公室</h1>
 <div>拖曳旋轉、滾輪縮放。視角：</div><div id="views"></div>
@@ -16,7 +16,7 @@ h1{font-size:16px;margin:0 0 6px}</style>
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setPixelRatio(Math.min(devicePixelRatio,innerWidth<900?1:1.5));R.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();setTimeout(()=>location.reload(),800)});R.setSize(innerWidth,innerHeight);R.shadowMap.enabled=true;document.body.appendChild(R.domElement);
-const S=new THREE.Scene();S.background=new THREE.Color(0xdfe6ea);
+const S=new THREE.Scene();S.background=new THREE.Color(0xB5D99C);
 const C=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,0.1,200);
 const O=new OrbitControls(C,R.domElement);O.enableDamping=true;
 S.add(new THREE.HemisphereLight(0xffffff,0x99a,0.9));const sun=new THREE.DirectionalLight(0xfff4e0,1.6);sun.position.set(12,25,-14);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-25,right:25,top:25,bottom:-25});S.add(sun);
@@ -162,7 +162,7 @@ const DESKPOS={};for(const d of DESKS)DESKPOS[d.name]=d.pos;
 const SLOTS=[[-.72,.15],[.72,.15],[-.45,.3]];
 for(const n in DECOR){const p=DESKPOS[n];if(!p)continue;const [th,items]=DECOR[n][WEEK%4];
  items.forEach((k,i)=>{const g=DG(p[0]+SLOTS[i][0],.78,p[1]+SLOTS[i][1]);g.scale.setScalar(1.6);g.rotation.y=(i-1)*.5;SHAPES[k](g)});
- {const sp=label('🎁 本週主題：'+th,p[0]+.7,1.0,p[1]+.45,'#ffe8f3ee',30);sp.scale.multiplyScalar(.3)}}
+ {const sp=label('🎁 本週主題：'+th,p[0]+.7,1.0,p[1]+.45,'#EEF7E3ee',30);sp.scale.multiplyScalar(.3)}}
 // 本週最佳員工：老闆親選（存在這台裝置；?eow= 可直接指定）
 const STAFF=Object.keys(TASKS).filter(n=>!n.startsWith('彭立勛'));
 const EOWQ=new URLSearchParams(location.search).get('eow');
@@ -264,4 +264,4 @@ R.domElement.addEventListener('click',e=>{mp.set(e.clientX/innerWidth*2-1,-(e.cl
 const qs=new URLSearchParams(location.search).get('who');if(qs)setTimeout(()=>showTasks(qs),50);
 window.__ready=true;window.__early=false;{const m=document.getElementById('loadmsg');m&&m.remove()}(function loop(){requestAnimationFrame(loop);if(document.body.classList.contains('xov-open'))return;step(Math.min(clock.getDelta(),.25));if(window.__eowSpin)window.__eowSpin.rotation.z+=.02;O.update();R.render(S,C)})();
 });
-</script><script type="module" src="upgrades.js?v=20261129"></script><script type="module" src="garden.js?v=20261129"></script><script type="module" src="kirby.js?v=20261129"></script><script type="module" src="live.js?v=20261129"></script><script src="extras/refs.js?v=1" defer></script><script src="extras/project.js?v=2" defer></script><script src="extras/extras.js?v=1" defer></script></body></html>
+</script><script type="module" src="upgrades.js?v=20261129"></script><script type="module" src="garden.js?v=20261129"></script><script type="module" src="kirby.js?v=20261206w1"></script><script type="module" src="live.js?v=20261206w1"></script><script src="extras/refs.js?v=1w1" defer></script><script src="extras/project.js?v=2w1" defer></script><script src="extras/extras.js?v=1w1" defer></script></body></html>

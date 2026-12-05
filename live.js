@@ -6,7 +6,7 @@ const {THREE,S,C,R,O,DESKS}=window.__T;const G=window.__garden;
 const nc=u=>u+(u.includes('?')?'&':'?')+'t='+Date.now();
 const ST=await fetch(nc('status.json')).then(r=>r.json()).catch(()=>({agents:{},plants:{}}));
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const COL={'工作中':'#3DA764','待命':'#F6925A','停工':'#EA3C3C'};
+const COL={'工作中':'#3DA764','待命':'#F6925A','停工':'#2F7D3A'};
 const ICON={'工作中':'💻','待命':'☕','停工':'⛔'};
 const short=n=>String(n).replace(/（.*$/,'').replace(/(股票投資顧問|科技創新|台歐訊息|醫學院教授|\(Diana\)狩獵與自然女神|導遊|智慧工藝女神|外語老師)$/,'');
 const info=n=>{const a=ST.agents?.[n]||{};let s=a.status||'待命';if(!COL[s])s=(s==='執行'||s==='研究')?'工作中':'待命';return{s,task:a.task||'',recent:a.recent||(a.task?[a.task]:[])}};
@@ -14,27 +14,27 @@ const upd=ST.updated?String(ST.updated).slice(0,10):'';
 
 /* ---------- CSS ---------- */
 const st=document.createElement('style');st.textContent=`
-.lv-x{position:sticky;top:0;float:right;margin:-4px -4px 0 6px;z-index:2;width:34px;height:34px;border-radius:50%!important;border:2px solid #F894BB!important;background:#FDFBF4!important;color:#8a2f48;font:bold 18px sans-serif;cursor:pointer}
-.lv-box{margin-top:10px;padding:10px 12px;border-radius:16px;background:#FFF1F6;border:2px dashed #F894BB}
-.lv-box h4{margin:0 0 6px;color:#ED6578;font-size:15px}.lv-box ul{margin:0;padding-left:18px}.lv-box li{margin:3px 0}
+.lv-x{position:sticky;top:0;float:right;margin:-4px -4px 0 6px;z-index:2;width:34px;height:34px;border-radius:50%!important;border:2px solid #8FC878!important;background:#FDFBF4!important;color:#2B4A2E;font:bold 18px sans-serif;cursor:pointer}
+.lv-box{margin-top:10px;padding:10px 12px;border-radius:16px;background:#EEF7E3;border:2px dashed #8FC878}
+.lv-box h4{margin:0 0 6px;color:#8FC878;font-size:15px}.lv-box ul{margin:0;padding-left:18px}.lv-box li{margin:3px 0}
 .lv-chip{display:inline-block;color:#fff;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:700}
-.lv-sm{font-size:12px;color:#b86a82;margin-top:6px}
+.lv-sm{font-size:12px;color:#2F7D3A;margin-top:6px}
 #rankPan{z-index:23!important}#rankPan ol,#rankPan ul{margin:6px 0 0;padding-left:22px}#rankPan li{margin:4px 0}
 #rankPan .demo{display:inline-block;background:#F6925A;color:#fff;border-radius:999px;padding:0 8px;font-size:12px;margin-left:6px}
 `;document.head.appendChild(st);
 
 /* ---------- 1. 桌上狀態牌 ---------- */
 function chipTex(name,s){const cv=document.createElement('canvas');cv.width=320;cv.height=120;const g=cv.getContext('2d');
- g.fillStyle='#FFF8FB';g.strokeStyle=COL[s]||'#F894BB';g.lineWidth=10;g.beginPath();g.roundRect(6,6,308,108,44);g.fill();g.stroke();
- g.fillStyle=COL[s]||'#F894BB';g.beginPath();g.arc(52,60,20,0,7);g.fill();
- g.fillStyle='#5a2a3a';g.font='bold 40px "Noto Sans CJK TC",sans-serif';g.textBaseline='middle';g.fillText(s,84,44);
- g.font='bold 26px "Noto Sans CJK TC",sans-serif';g.fillStyle='#8a2f48';g.fillText(name.slice(0,9),86,88);
+ g.fillStyle='#FFF8FB';g.strokeStyle=COL[s]||'#8FC878';g.lineWidth=10;g.beginPath();g.roundRect(6,6,308,108,44);g.fill();g.stroke();
+ g.fillStyle=COL[s]||'#8FC878';g.beginPath();g.arc(52,60,20,0,7);g.fill();
+ g.fillStyle='#2B4A2E';g.font='bold 40px "Noto Sans CJK TC",sans-serif';g.textBaseline='middle';g.fillText(s,84,44);
+ g.font='bold 26px "Noto Sans CJK TC",sans-serif';g.fillStyle='#2B4A2E';g.fillText(name.slice(0,9),86,88);
  const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;return t}
 const boards=[];
 function addBoard(name,parent,x,z,s,label){const post=new THREE.Mesh(new RoundedBoxGeometry(.05,.26,.05,2,.02),new THREE.MeshStandardMaterial({color:0xED6578,roughness:.5}));post.position.set(x,.9,z);parent.add(post);
  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:chipTex(label,s),depthTest:false,transparent:true}));sp.scale.set(.62,.23,1);sp.position.set(x,1.14,z);sp.renderOrder=11;parent.add(sp);sp.userData.lv=name;boards.push(sp);return sp}
 for(const d of DESKS){const i=info(d.name);addBoard(d.name,S,d.pos[0]-.66,d.pos[1]+.12,i.s,short(d.name)==='彭立勛'?'老闆':short(d.name))}
-{const m=window.__markSeat;const sp=addBoard('Mark',m,-.66,.12,'待命','Mark');sp.material.map=(()=>{const cv=document.createElement('canvas');cv.width=320;cv.height=120;const g=cv.getContext('2d');g.fillStyle='#FFF8FB';g.strokeStyle='#bbb';g.lineWidth=10;g.beginPath();g.roundRect(6,6,308,108,44);g.fill();g.stroke();g.fillStyle='#5a2a3a';g.font='bold 34px "Noto Sans CJK TC",sans-serif';g.textBaseline='middle';g.fillText('Mark',30,42);g.font='bold 26px "Noto Sans CJK TC",sans-serif';g.fillStyle='#8a2f48';g.fillText('職務待立勛指定',30,88);const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;return t})()}
+{const m=window.__markSeat;const sp=addBoard('Mark',m,-.66,.12,'待命','Mark');sp.material.map=(()=>{const cv=document.createElement('canvas');cv.width=320;cv.height=120;const g=cv.getContext('2d');g.fillStyle='#FFF8FB';g.strokeStyle='#bbb';g.lineWidth=10;g.beginPath();g.roundRect(6,6,308,108,44);g.fill();g.stroke();g.fillStyle='#2B4A2E';g.font='bold 34px "Noto Sans CJK TC",sans-serif';g.textBaseline='middle';g.fillText('Mark',30,42);g.font='bold 26px "Noto Sans CJK TC",sans-serif';g.fillStyle='#2B4A2E';g.fillText('職務待立勛指定',30,88);const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;return t})()}
 
 /* ---------- 面板：最近在做什麼 ---------- */
 const panel=document.getElementById('panel');
@@ -45,7 +45,7 @@ window.showTasks=n=>{orig&&orig(n);if(panel.style.display==='none'&&!panel.inner
  if(n==='Mark'){return}
  [...panel.querySelectorAll('b')].forEach(b=>{if(b.textContent==='目前進行中'&&b.parentNode!==panel)b.parentNode.remove()});
  const btn=[...panel.querySelectorAll('button')].pop();const box=document.createElement('div');box.innerHTML=recentHTML(n);btn?panel.insertBefore(box.firstChild,btn):panel.appendChild(box.firstChild);addX();panel.scrollTop=0};
-function showMark(){panel.innerHTML=`<div style="display:flex;gap:10px;align-items:center"><div style="width:64px;height:64px;border-radius:50%;background:#FBC3D8;display:flex;align-items:center;justify-content:center;font-size:28px">🪑</div><div><b style="font-size:16px">Mark</b><br>職務待立勛指定</div></div>${recentHTML('Mark')}<button onclick="this.parentNode.style.display='none'" style="margin-top:8px">關閉</button>`;panel.style.display='block';addX();panel.scrollTop=0}
+function showMark(){panel.innerHTML=`<div style="display:flex;gap:10px;align-items:center"><div style="width:64px;height:64px;border-radius:50%;background:#DDEFCB;display:flex;align-items:center;justify-content:center;font-size:28px">🪑</div><div><b style="font-size:16px">Mark</b><br>職務待立勛指定</div></div>${recentHTML('Mark')}<button onclick="this.parentNode.style.display='none'" style="margin-top:8px">關閉</button>`;panel.style.display='block';addX();panel.scrollTop=0}
 window.__showMark=showMark;
 
 /* ---------- 3. 植栽成長競賽排行 ---------- */
@@ -57,11 +57,11 @@ const bopKey=Object.keys(localStorage).find(k=>/^bop_/.test(k));const BOP=bopKey
 const rank=owners.map((o,i)=>({o,i,st:G.stageOf?G.stageOf(o):(stagesData[o]||'發芽')})).map(r=>({...r,k:Math.max(0,STAGES.indexOf(r.st))})).sort((a,b)=>b.k-a.k||a.i-b.i);
 const nm=o=>short(o)==='彭立勛'?'老闆':short(o);
 {const cv=document.createElement('canvas');cv.width=1024;cv.height=760;const g=cv.getContext('2d');
- g.fillStyle='#FFF8FB';g.beginPath();g.roundRect(0,0,1024,760,60);g.fill();g.lineWidth=16;g.strokeStyle='#F894BB';g.stroke();
- g.fillStyle='#ED6578';g.font='bold 58px "Noto Sans CJK TC",sans-serif';g.textAlign='center';g.fillText('🌱 植栽成長競賽排行',512,86);
+ g.fillStyle='#FFF8FB';g.beginPath();g.roundRect(0,0,1024,760,60);g.fill();g.lineWidth=16;g.strokeStyle='#8FC878';g.stroke();
+ g.fillStyle='#8FC878';g.font='bold 58px "Noto Sans CJK TC",sans-serif';g.textAlign='center';g.fillText('🌱 植栽成長競賽排行',512,86);
  g.font='bold 32px "Noto Sans CJK TC",sans-serif';g.fillStyle=hasReal?'#3DA764':'#F6925A';g.fillText(hasReal?'依 status.json 成長階段':'示意（目前全員發芽、同分，尚無評分資料）',512,138);
- g.textAlign='left';rank.forEach((r,i)=>{const y=200+i*54;const col=i%2?'#FDEBF1':'#FFF8FB';g.fillStyle=col;g.fillRect(60,y-38,904,50);
-  g.fillStyle='#8a2f48';g.font='bold 34px "Noto Sans CJK TC",sans-serif';g.fillText((hasReal?(i+1)+'.':'・')+' '+nm(r.o)+(BOP===r.o?'  🏆':''),80,y);
+ g.textAlign='left';rank.forEach((r,i)=>{const y=200+i*54;const col=i%2?'#EEF7E3':'#FFF8FB';g.fillStyle=col;g.fillRect(60,y-38,904,50);
+  g.fillStyle='#2B4A2E';g.font='bold 34px "Noto Sans CJK TC",sans-serif';g.fillText((hasReal?(i+1)+'.':'・')+' '+nm(r.o)+(BOP===r.o?'  🏆':''),80,y);
   g.textAlign='right';g.fillStyle='#3DA764';g.fillText(r.st+' '+['🌱','🌿','🌸','🌳'][r.k],940,y);g.textAlign='left'});
  const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;
  const m=new THREE.Mesh(new THREE.PlaneGeometry(2.4,1.78),new THREE.MeshBasicMaterial({map:t,transparent:true}));m.position.set(15.84,1.75,-3.6);m.rotation.y=-Math.PI/2;S.add(m);m.userData.lvRank=1;boards.push(m)}
