@@ -3,11 +3,14 @@
 <style>body{margin:0;overflow:hidden;font-family:"Noto Sans CJK TC",sans-serif;background:#B5D99C}
 #ui{position:fixed;top:10px;left:10px;background:#fffd;padding:10px 14px;border-radius:10px;font-size:14px;max-width:320px}
 #ui button{margin:2px;padding:4px 8px;border:1px solid #889;border-radius:6px;background:#fff;cursor:pointer}
-h1{font-size:16px;margin:0 0 6px}</style>
+h1{font-size:16px;margin:0 0 6px}
+#backHome{position:fixed;z-index:13;left:calc(202px + env(safe-area-inset-left,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;box-sizing:border-box;background:#17304A;color:#fff;border:2px solid #fff;border-radius:999px;font-weight:800;font-size:15px;line-height:1;text-decoration:none;box-shadow:0 4px 14px #0004;white-space:nowrap}
+#backHome .en{font-size:13px}
+@media(max-width:900px){#backHome{left:calc(10px + env(safe-area-inset-left,0px));bottom:auto;top:calc(112px + env(safe-area-inset-top,0px))}}</style>
 <link rel="stylesheet" href="extras/extras.css?v=2s">
 <link rel="stylesheet" href="extras/office.css?v=4s">
 <script type="importmap">{"imports":{"three":"./assets/three/build/three.module.js","three/addons/":"./assets/three/examples/jsm/"}}</script>
-</head><body><div id="ui"><h1>立勛整合設計公司・虛擬辦公室</h1>
+</head><body><a id="backHome" href="https://lihsunpeng.github.io/lihsun-studio/?v=44">← 回主網頁 <span class="en" lang="en">Home</span></a><div id="ui"><h1>立勛整合設計公司・虛擬辦公室</h1><div style="font-size:13px;margin:0 0 4px">v7 · 2026-12-16</div>
 <div>拖曳旋轉、滾輪縮放。視角：</div><div id="views"></div>
 <div style="font-size:12px;margin-top:4px">👉 點任何人物（身體或頭像）可看他負責的工作</div><div style="margin-top:6px"><button id="walk">▶ 走動／工作 動畫：開</button></div>
 </div>
